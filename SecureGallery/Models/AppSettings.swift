@@ -3,14 +3,10 @@ import Foundation
 /// 앱 설정 모델
 /// PIN은 Keychain에 저장되므로 Codable에 포함하지 않음
 struct AppSettings: Codable {
-    /// 프리미엄 사용자 여부
-    var isPremium: Bool
+    /// 프리미엄 사용자 여부 — 모든 기능 무료 해금
+    var isPremium: Bool = true
     /// Face ID / Touch ID 사용 여부
     var isBiometricEnabled: Bool
-    /// 무료 사용자 최대 사진 수
-    let freePhotoLimit: Int
-    /// 프리미엄 월 구독 가격 (표시용)
-    let premiumPrice: String
 
     /// 실제 접근 PIN (Keychain에서 로드)
     var realPin: String? {
@@ -24,10 +20,7 @@ struct AppSettings: Codable {
 
     /// 기본 설정
     static let defaultSettings = AppSettings(
-        isPremium: false,
-        isBiometricEnabled: true,
-        freePhotoLimit: 50,
-        premiumPrice: "$2.99/월"
+        isBiometricEnabled: true
     )
 
     /// UserDefaults 저장 키
@@ -35,10 +28,7 @@ struct AppSettings: Codable {
 
     /// Codable 인코딩 키 (PIN 제외)
     private enum CodingKeys: String, CodingKey {
-        case isPremium
         case isBiometricEnabled
-        case freePhotoLimit
-        case premiumPrice
     }
 
     /// UserDefaults에서 설정 불러오기

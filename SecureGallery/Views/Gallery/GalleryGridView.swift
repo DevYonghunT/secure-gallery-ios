@@ -29,19 +29,11 @@ struct GalleryGridView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     PhotosPicker(
                         selection: $viewModel.selectedItems,
-                        maxSelectionCount: viewModel.isFreeUser ? viewModel.remainingFreeSlots : 50,
+                        maxSelectionCount: 50,
                         matching: .images
                     ) {
                         Image(systemName: "plus")
                             .foregroundStyle(Constants.Design.accentColor)
-                    }
-                }
-
-                ToolbarItem(placement: .topBarLeading) {
-                    if viewModel.isFreeUser {
-                        Text("\(viewModel.remainingFreeSlots)장 남음")
-                            .font(.caption)
-                            .foregroundStyle(.gray)
                     }
                 }
             }

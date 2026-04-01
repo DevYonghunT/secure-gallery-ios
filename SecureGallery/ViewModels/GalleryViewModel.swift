@@ -75,26 +75,10 @@ final class GalleryViewModel: ObservableObject {
     func importSelectedPhotos() async {
         guard !selectedItems.isEmpty else { return }
 
-        // 무료 사용자 제한 확인
-        if !settings.isPremium {
-            let remainingSlots = Constants.Subscription.freePhotoLimit - photos.count
-            if remainingSlots <= 0 {
-                errorMessage = "무료 버전은 최대 \(Constants.Subscription.freePhotoLimit)장까지 저장할 수 있습니다. 프리미엄으로 업그레이드하세요."
-                selectedItems = []
-                return
-            }
-        }
-
         isImporting = true
         errorMessage = nil
 
         for item in selectedItems {
-            // 무료 제한 재확인
-            if !settings.isPremium && photos.count >= Constants.Subscription.freePhotoLimit {
-                errorMessage = "무료 저장 한도(\(Constants.Subscription.freePhotoLimit)장)에 도달했습니다."
-                break
-            }
-
             do {
                 guard let data = try await item.loadTransferable(type: Data.self) else {
                     continue
@@ -163,13 +147,8 @@ final class GalleryViewModel: ObservableObject {
         try? storage.loadFullImage(for: photo)
     }
 
-    /// 남은 무료 슬롯 수
-    var remainingFreeSlots: Int {
-        max(0, Constants.Subscription.freePhotoLimit - photos.count)
-    }
-
-    /// 무료 사용자인지
+    /// 무료 사용자인지 — 모든 기능 해금
     var isFreeUser: Bool {
-        !settings.isPremium
+        false
     }
 }

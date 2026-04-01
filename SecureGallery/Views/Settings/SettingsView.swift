@@ -1,10 +1,9 @@
 import SwiftUI
 
-/// 설정 뷰 (세 번째 탭)
+/// 설정 뷰 (세 번째 탭) — 프리미엄 구독 UI 제거, 모든 기능 무료 해금
 struct SettingsView: View {
     @ObservedObject var authService: AuthService
     @StateObject private var viewModel: SettingsViewModel
-    @EnvironmentObject var storeService: StoreService
 
     init(authService: AuthService) {
         self.authService = authService
@@ -86,74 +85,6 @@ struct SettingsView: View {
                         .listRowBackground(Constants.Design.surfaceColor)
                     } header: {
                         Text("저장소")
-                            .foregroundStyle(Constants.Design.accentColor)
-                    }
-
-                    // MARK: - 프리미엄 섹션
-                    Section {
-                        if viewModel.isPremium {
-                            HStack {
-                                Label("프리미엄 활성", systemImage: "crown.fill")
-                                    .foregroundStyle(Constants.Design.secondaryAccent)
-                                Spacer()
-                                Text("활성")
-                                    .foregroundStyle(Constants.Design.secondaryAccent)
-                            }
-                            .listRowBackground(Constants.Design.surfaceColor)
-                        } else {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Label("프리미엄 업그레이드", systemImage: "crown")
-                                    .foregroundStyle(Constants.Design.secondaryAccent)
-                                    .font(.headline)
-
-                                Text("무제한 저장 · 클라우드 백업 · 커스텀 테마")
-                                    .font(.caption)
-                                    .foregroundStyle(.gray)
-
-                                // 구매 버튼
-                                Button {
-                                    Task {
-                                        await storeService.purchasePremium()
-                                    }
-                                } label: {
-                                    HStack {
-                                        if storeService.isPurchasing {
-                                            ProgressView()
-                                                .tint(.white)
-                                        } else {
-                                            let priceText = storeService.premiumProduct?.displayPrice
-                                                ?? Constants.Subscription.premiumMonthlyPrice
-                                            Text("\(priceText)/월 구독하기")
-                                                .fontWeight(.bold)
-                                        }
-                                    }
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 10)
-                                    .background(Constants.Design.secondaryAccent)
-                                    .foregroundColor(.white)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                                }
-                                .buttonStyle(.plain)
-                                .disabled(storeService.isPurchasing || storeService.premiumProduct == nil)
-
-                                // 구매 복원
-                                Button {
-                                    Task {
-                                        await storeService.restorePurchases()
-                                    }
-                                } label: {
-                                    Text("이전 구매 복원")
-                                        .font(.caption)
-                                        .foregroundStyle(.gray)
-                                        .frame(maxWidth: .infinity)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                            .padding(.vertical, 8)
-                            .listRowBackground(Constants.Design.surfaceColor)
-                        }
-                    } header: {
-                        Text("구독")
                             .foregroundStyle(Constants.Design.accentColor)
                     }
 

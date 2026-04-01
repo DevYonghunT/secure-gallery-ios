@@ -5,8 +5,6 @@ import SwiftUI
 struct SecureGalleryApp: App {
     /// 인증 서비스 (앱 생명주기 동안 유지)
     @StateObject private var authService = AuthService()
-    /// 인앱결제 서비스
-    private let storeService = StoreService.shared
     /// 앱이 백그라운드로 갈 때 잠금 처리
     @Environment(\.scenePhase) private var scenePhase
 
@@ -21,7 +19,6 @@ struct SecureGalleryApp: App {
     var body: some Scene {
         WindowGroup {
             rootView
-                .environmentObject(storeService)
                 .preferredColorScheme(.dark)
                 .onChange(of: scenePhase) { oldPhase, newPhase in
                     handleScenePhaseChange(from: oldPhase, to: newPhase)

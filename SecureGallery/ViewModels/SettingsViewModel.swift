@@ -73,17 +73,13 @@ final class SettingsViewModel: ObservableObject {
         }
     }
 
-    /// 프리미엄 상태
+    /// 프리미엄 상태 — 항상 true
     var isPremium: Bool {
-        settings.isPremium
+        true
     }
 
-    /// 무료 사용자 남은 저장 수
+    /// 저장 수 — 무제한
     var remainingFreeSlots: String {
-        if settings.isPremium {
-            return "무제한"
-        }
-        let remaining = max(0, Constants.Subscription.freePhotoLimit - photoCount)
-        return "\(remaining) / \(Constants.Subscription.freePhotoLimit)"
+        "무제한"
     }
 }
